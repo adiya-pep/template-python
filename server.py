@@ -9,6 +9,10 @@ port = int(os.environ.get("PORT", 5000))
 def serve_static(path):
     return send_from_directory('static', path)
 
+@app.route('/images/<path:path>')
+def serve_images(path):
+    return send_from_directory('images', path)
+
 @app.route('/')
 def home():
    return render_template('index.html')
